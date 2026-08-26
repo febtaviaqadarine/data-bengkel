@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventaris &amp; Kasir - Workshop Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#744600",
+                        "background": "#f7fafc",
+                        "secondary-fixed": "#ffddba",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#875200",
+                        "surface-container-low": "#f1f4f6",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#181c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb866",
+                        "primary-container": "#1a365d",
+                        "on-tertiary-container": "#91a0b7",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#43474e",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ffb55c",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#28374a",
+                        "tertiary-fixed-dim": "#b8c8e0",
+                        "surface": "#f7fafc",
+                        "on-primary-container": "#86a0cd",
+                        "inverse-on-surface": "#eef1f3",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#455f88",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001b3c",
+                        "primary-fixed-dim": "#adc7f7",
+                        "outline-variant": "#c4c6cf",
+                        "tertiary-fixed": "#d4e4fc",
+                        "inverse-primary": "#adc7f7",
+                        "on-background": "#181c1e",
+                        "tertiary": "#122234",
+                        "primary": "#002045",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#39485c",
+                        "surface-bright": "#f7fafc",
+                        "surface-dim": "#d7dadc",
+                        "outline": "#74777f",
+                        "surface-container": "#ebeef0",
+                        "on-tertiary-fixed": "#0d1c2e",
+                        "surface-container-high": "#e5e9eb",
+                        "on-secondary-fixed-variant": "#673d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-page": "40px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .font-headline-lg { font-family: 'Hanken Grotesk', sans-serif; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; font-weight: 600; }
+        .font-headline-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 24px; line-height: 32px; font-weight: 600; }
+        .font-headline-sm { font-family: 'Hanken Grotesk', sans-serif; font-size: 20px; line-height: 28px; font-weight: 600; }
+        .font-label-md { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 16px; letter-spacing: 0.02em; font-weight: 500; }
+        .font-label-sm { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 14px; letter-spacing: 0.05em; font-weight: 500; }
+        .font-body-lg { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 28px; font-weight: 400; }
+        .font-body-md { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+        .font-body-sm { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-on-surface h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col p-stack-md z-50">
+<div class="mb-stack-lg flex items-center gap-unit">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<div>
+<h1 class="font-headline-md text-primary dark:text-primary-fixed">Workshop Pro</h1>
+<p class="font-label-sm text-on-surface-variant">Admin Terminal</p>
+</div>
+</div>
+<ul class="flex flex-col gap-unit flex-1">
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors font-body-md text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors font-body-md text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person_book</span>
+                    Pelanggan
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors font-body-md text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">build</span>
+                    Servis
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-primary-fixed-variant bg-primary-fixed dark:bg-primary-container dark:text-on-primary-container font-body-md active-nav scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                    Inventaris
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors font-body-md text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">payments</span>
+                    Keuangan
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm p-unit rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors font-body-md text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Laporan
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-stack-md border-t border-outline-variant flex items-center gap-stack-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close up professional headshot of an industrial workshop mechanic looking confident, well-lit studio lighting against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0THJx4ZM-9xP_llhIQage0Cwie0hjTa5yW6IqhKY0J9h4q_VoKEehW0Z96ryv_J2fX9YF6zux4nQhhiJPGfnH1T0J_iskVsIzPmkNX6YQlgxau57cn9vCCKlGFmRUgYY9E3ec8QKjECzC4LeHXBYUTdGBNvDLoQd0b0pieL-nkLdUF4IGTg2--UiDUskAbJevgQZEskd-zyfQgO_u9QntY6f3ZdkaaCfUXuF7JpiZnU_Gwds4E7FAUQ"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Chief Mechanic</p>
+<p class="font-label-sm text-on-surface-variant">Admin</p>
+</div>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-on-surface fixed top-0 right-0 w-[calc(100%-256px)] border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-gutter z-40">
+<div class="flex-1 flex items-center">
+<div class="relative w-64 focus-within:ring-2 focus-within:ring-primary rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-unit top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-8 pr-unit py-unit bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-sm text-on-surface focus:outline-none" placeholder="Search inventory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-unit rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors relative focus:ring-2 focus:ring-primary dark:ring-primary-fixed">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="p-unit rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary dark:ring-primary-fixed">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-20 px-gutter pb-margin-page min-h-screen">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-on-surface">Inventaris &amp; Kasir</h2>
+<p class="font-body-md text-on-surface-variant mt-unit">Kelola stok suku cadang dan proses transaksi pembayaran.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-stack-md py-unit bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-md text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-unit">
+<span class="material-symbols-outlined text-[18px]">add</span> Tambah Stok
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Inventory Panel -->
+<div class="col-span-8 space-y-gutter">
+<!-- Critical Stock Alerts Bento -->
+<div class="bg-error-container rounded-lg p-stack-md border border-error/20 flex items-start gap-stack-md">
+<span class="material-symbols-outlined text-error text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-1">
+<h3 class="font-headline-sm text-on-error-container">Peringatan Stok Menipis</h3>
+<p class="font-body-sm text-on-error-container/80 mt-1 mb-stack-sm">Beberapa suku cadang penting membutuhkan pengisian ulang segera.</p>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div class="bg-surface-container-lowest rounded p-unit border border-error/10 flex justify-between items-center">
+<div>
+<span class="font-label-sm text-on-surface block">Busi Platinum NGK</span>
+<span class="font-label-sm text-error block mt-1">Sisa: 2 Unit</span>
+</div>
+<button class="text-primary font-label-sm hover:underline">Restock</button>
+</div>
+<div class="bg-surface-container-lowest rounded p-unit border border-error/10 flex justify-between items-center">
+<div>
+<span class="font-label-sm text-on-surface block">Filter Oli X-200</span>
+<span class="font-label-sm text-error block mt-1">Sisa: 1 Unit</span>
+</div>
+<button class="text-primary font-label-sm hover:underline">Restock</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Table -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden">
+<div class="p-stack-md border-b border-outline-variant bg-surface flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface">Daftar Suku Cadang</h3>
+<div class="flex gap-stack-sm">
+<span class="bg-surface-container-low px-unit py-1 rounded font-label-sm text-on-surface-variant flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">filter_list</span> Filter
+                            </span>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium">SKU</th>
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium">Nama Barang</th>
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium">Kategori</th>
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium">Stok</th>
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium text-right">Harga (Rp)</th>
+<th class="p-stack-sm font-label-sm text-on-surface-variant font-medium text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-on-surface">
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-stack-sm font-label-md">SKU-001</td>
+<td class="p-stack-sm">Oli Mesin Synth 10W-40</td>
+<td class="p-stack-sm"><span class="bg-surface-container px-2 py-1 rounded-full text-[10px] uppercase tracking-wider">Cairan</span></td>
+<td class="p-stack-sm flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div> 24
+                                </td>
+<td class="p-stack-sm text-right font-label-md">150.000</td>
+<td class="p-stack-sm text-center">
+<button class="text-primary hover:text-primary-fixed-dim"><span class="material-symbols-outlined text-[18px]">add_shopping_cart</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors bg-surface-container-low/30">
+<td class="p-stack-sm font-label-md">SKU-002</td>
+<td class="p-stack-sm">Kampas Rem Depan Ceramik</td>
+<td class="p-stack-sm"><span class="bg-surface-container px-2 py-1 rounded-full text-[10px] uppercase tracking-wider">Pengereman</span></td>
+<td class="p-stack-sm flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div> 12
+                                </td>
+<td class="p-stack-sm text-right font-label-md">280.000</td>
+<td class="p-stack-sm text-center">
+<button class="text-primary hover:text-primary-fixed-dim"><span class="material-symbols-outlined text-[18px]">add_shopping_cart</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-stack-sm font-label-md">SKU-003</td>
+<td class="p-stack-sm">Busi Platinum NGK</td>
+<td class="p-stack-sm"><span class="bg-surface-container px-2 py-1 rounded-full text-[10px] uppercase tracking-wider">Pengapian</span></td>
+<td class="p-stack-sm flex items-center gap-2 text-error">
+<div class="w-2 h-2 rounded-full bg-error"></div> 2
+                                </td>
+<td class="p-stack-sm text-right font-label-md">45.000</td>
+<td class="p-stack-sm text-center">
+<button class="text-primary hover:text-primary-fixed-dim"><span class="material-symbols-outlined text-[18px]">add_shopping_cart</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-unit bg-surface-container-low border-t border-outline-variant flex justify-end">
+<span class="font-label-sm text-on-surface-variant">Menampilkan 1-3 dari 150 item</span>
+</div>
+</div>
+</div>
+<!-- Cashier / Invoice Panel -->
+<div class="col-span-4 space-y-gutter">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm flex flex-col h-[calc(100vh-140px)] sticky top-[88px]">
+<div class="p-stack-md border-b border-outline-variant bg-surface flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface flex items-center gap-unit"><span class="material-symbols-outlined">receipt_long</span> Kasir / Faktur</h3>
+<span class="font-label-md text-on-surface-variant">#INV-20231024</span>
+</div>
+<!-- Cart Items -->
+<div class="p-stack-md flex-1 overflow-y-auto space-y-stack-sm">
+<!-- Item 1 -->
+<div class="flex justify-between items-start border-b border-outline-variant pb-stack-sm">
+<div>
+<span class="font-label-sm text-on-surface block">Jasa Ganti Oli &amp; Tune Up</span>
+<span class="font-label-sm text-on-surface-variant block mt-1">1 x Rp 200.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-md text-on-surface block">200.000</span>
+<button class="text-error font-label-sm mt-1 hover:underline text-[10px]"><span class="material-symbols-outlined text-[12px] align-middle">delete</span> Hapus</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start border-b border-outline-variant pb-stack-sm">
+<div>
+<span class="font-label-sm text-on-surface block">Oli Mesin Synth 10W-40</span>
+<span class="font-label-sm text-on-surface-variant block mt-1">1 x Rp 150.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-md text-on-surface block">150.000</span>
+<button class="text-error font-label-sm mt-1 hover:underline text-[10px]"><span class="material-symbols-outlined text-[12px] align-middle">delete</span> Hapus</button>
+</div>
+</div>
+<button class="w-full py-unit border-2 border-dashed border-outline-variant rounded font-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors mt-stack-sm flex justify-center items-center gap-unit">
+<span class="material-symbols-outlined text-[16px]">add</span> Tambah Item Kustom
+                        </button>
+</div>
+<!-- Totals & Payment -->
+<div class="p-stack-md bg-surface-container-low border-t border-outline-variant space-y-stack-sm">
+<div class="flex justify-between font-body-sm text-on-surface-variant">
+<span>Subtotal</span>
+<span class="font-label-md text-on-surface">350.000</span>
+</div>
+<div class="flex justify-between font-body-sm text-on-surface-variant">
+<span>Pajak (11%)</span>
+<span class="font-label-md text-on-surface">38.500</span>
+</div>
+<div class="flex justify-between font-headline-sm text-on-surface pt-unit border-t border-outline-variant">
+<span>Total</span>
+<span>Rp 388.500</span>
+</div>
+<div class="pt-stack-sm">
+<span class="font-label-sm text-on-surface block mb-unit">Metode Pembayaran</span>
+<div class="grid grid-cols-3 gap-unit">
+<button class="py-2 border border-primary bg-primary-fixed text-primary font-label-sm rounded focus:ring-2 focus:ring-primary flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[20px]">payments</span> Tunai
+                                </button>
+<button class="py-2 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-sm rounded hover:bg-surface-container-low focus:ring-2 focus:ring-primary flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[20px]">account_balance</span> Transfer
+                                </button>
+<button class="py-2 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-sm rounded hover:bg-surface-container-low focus:ring-2 focus:ring-primary flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span> E-Wallet
+                                </button>
+</div>
+</div>
+<button class="w-full mt-stack-md py-stack-sm bg-primary text-on-primary font-label-md rounded-DEFAULT hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex justify-center items-center gap-unit">
+<span class="material-symbols-outlined">print</span> Proses &amp; Cetak Faktur
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

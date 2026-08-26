@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workshop Pro - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#744600",
+                        "background": "#f7fafc",
+                        "secondary-fixed": "#ffddba",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary": "#875200",
+                        "surface-container-low": "#f1f4f6",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#181c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb866",
+                        "primary-container": "#1a365d",
+                        "on-tertiary-container": "#91a0b7",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#43474e",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ffb55c",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#28374a",
+                        "tertiary-fixed-dim": "#b8c8e0",
+                        "surface": "#f7fafc",
+                        "on-primary-container": "#86a0cd",
+                        "inverse-on-surface": "#eef1f3",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#455f88",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001b3c",
+                        "primary-fixed-dim": "#adc7f7",
+                        "outline-variant": "#c4c6cf",
+                        "tertiary-fixed": "#d4e4fc",
+                        "inverse-primary": "#adc7f7",
+                        "on-background": "#181c1e",
+                        "tertiary": "#122234",
+                        "primary": "#002045",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#39485c",
+                        "surface-bright": "#f7fafc",
+                        "surface-dim": "#d7dadc",
+                        "outline": "#74777f",
+                        "surface-container": "#ebeef0",
+                        "on-tertiary-fixed": "#0d1c2e",
+                        "surface-container-high": "#e5e9eb",
+                        "on-secondary-fixed-variant": "#673d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-page": "40px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f7fafc; color: #181c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-on-surface border-r border-outline-variant dark:border-outline flex flex-col h-full p-stack-md z-20">
+<div class="mb-stack-lg flex items-center gap-3 px-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm">WP</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Workshop Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Admin Terminal</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-fixed-variant bg-primary-fixed dark:bg-primary-container dark:text-on-primary-container rounded-lg font-headline-sm text-headline-sm scale-95 duration-150" href="#">
+<span class="material-symbols-outlined fill" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high font-headline-sm text-headline-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person_book">person_book</span>
+<span>Pelanggan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high font-headline-sm text-headline-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span>Servis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high font-headline-sm text-headline-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high font-headline-sm text-headline-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Keuangan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high font-headline-sm text-headline-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Laporan</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-4 py-2">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of an experienced head mechanic in a clean, brightly lit modern workshop. The mechanic is wearing a dark blue, spotless uniform with a subtle Workshop Pro logo. The background features slightly blurred, high-tech diagnostic equipment and clean gray walls, conveying a sense of organized efficiency and trustworthiness in a modern industrial setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPE82zBkHHN-us3lNzJL3H58jRer4stPOmFK-h5-k301nr0Pq2WQBEcnwLUpLbgLs_IODVZM5ezGH2_yu0QH0JFN64GXDAs-ibCBU9jimyxGnw0E3em3173gE1GmewkGrSnqjaNCxqjShXy6VgDl2IoDRH01Cp0Tn3D2NQT2pZ9UKoadb9vou6b_dE8TRl6HkdirzLLjQ_URSVvsI--AI_9pGemA-s2Jqqg_VN8Ti5Q_8QCYgT80LsdQ"/>
+<div>
+<p class="font-label-md text-label-md font-bold">Budi Santoso</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Chief Mechanic</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-64 w-full flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-gutter z-10">
+<div class="flex-1 max-w-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed focus:border-transparent transition-all" placeholder="Cari nopol, pelanggan, atau WO..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="mt-16 p-margin-page flex-1 max-w-container-max mx-auto w-full">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1">Overview Hari Ini</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Kamis, 24 Oktober 2023</p>
+</div>
+<button class="bg-primary hover:bg-tertiary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Work Order Baru
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Financial Summary (Span 8) -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-2 gap-gutter">
+<!-- Daily Revenue -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-2 py-1 rounded-full">+12.5%</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Pendapatan Harian</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Rp 8.450.000</h3>
+</div>
+</div>
+<!-- Monthly Target -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Okt 2023</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Target Bulanan (75%)</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Rp 125.000.000</h3>
+</div>
+<!-- Progress bar background -->
+<div class="absolute bottom-0 left-0 h-1 w-full bg-surface-variant">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+</div>
+</div>
+<!-- Status Pengerjaan (Span 4) -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-on-primary-container rounded-xl p-stack-md flex flex-col justify-between">
+<h3 class="font-headline-sm text-headline-sm mb-4">Status Kendaraan</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="font-body-sm text-body-sm">Antrean</span>
+</div>
+<span class="font-label-md text-label-md font-bold">5</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-body-sm text-body-sm">Proses Servis</span>
+</div>
+<span class="font-label-md text-label-md font-bold">8</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-body-sm text-body-sm">Menunggu Part</span>
+</div>
+<span class="font-label-md text-label-md font-bold">2</span>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-on-primary-container/20">
+<span class="font-label-md text-label-md">Selesai Hari Ini</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-tertiary">12</span>
+</div>
+</div>
+</div>
+<!-- Active Work Orders (Span 8) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pekerjaan Aktif</h3>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest">
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant font-medium">WO ID</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant font-medium">KENDARAAN</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant font-medium">MEKANIK</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant font-medium">STATUS</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant font-medium">WAKTU</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-md text-label-md text-primary">WO-0942</td>
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold">B 1234 CD</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Honda CRV 2020</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm">Ahmad</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Proses
+                                        </span>
+</td>
+<td class="p-4 font-label-sm text-label-sm text-on-surface-variant">45m elapsed</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-md text-label-md text-primary">WO-0943</td>
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold">D 5678 EF</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Toyota Avanza</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm">Rizky</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Antrean
+                                        </span>
+</td>
+<td class="p-4 font-label-sm text-label-sm text-on-surface-variant">-</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-md text-label-md text-primary">WO-0941</td>
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold">F 9012 GH</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Mitsubishi Pajero</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm">Doni</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Selesai
+                                        </span>
+</td>
+<td class="p-4 font-label-sm text-label-sm text-on-surface-variant">Ready</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Activities (Span 4) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Aktivitas Terbaru</h3>
+<div class="flex-1 space-y-4">
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary z-10">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="w-px h-full bg-outline-variant my-1"></div>
+</div>
+<div class="pb-2">
+<p class="font-body-sm text-body-sm text-on-surface">WO-0941 selesai dikerjakan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">10 menit yang lalu</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary z-10">
+<span class="material-symbols-outlined text-sm" data-icon="inventory">inventory</span>
+</div>
+<div class="w-px h-full bg-outline-variant my-1"></div>
+</div>
+<div class="pb-2">
+<p class="font-body-sm text-body-sm text-on-surface">Stok Oli Mesin A menipis (Sisa 5)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">45 menit yang lalu</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface z-10">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+</div>
+</div>
+<div class="pb-2">
+<p class="font-body-sm text-body-sm text-on-surface">Pelanggan baru terdaftar: PT Maju Jaya</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">2 jam yang lalu</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

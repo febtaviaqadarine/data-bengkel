@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workshop Pro - Pelacakan Servis</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#744600",
+                    "background": "#f7fafc",
+                    "secondary-fixed": "#ffddba",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "secondary": "#875200",
+                    "surface-container-low": "#f1f4f6",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#181c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#ffb866",
+                    "primary-container": "#1a365d",
+                    "on-tertiary-container": "#91a0b7",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface-variant": "#43474e",
+                    "inverse-surface": "#2d3133",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#ffb55c",
+                    "on-secondary-fixed": "#2b1700",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-container": "#28374a",
+                    "tertiary-fixed-dim": "#b8c8e0",
+                    "surface": "#f7fafc",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-on-surface": "#eef1f3",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#455f88",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "primary-fixed-dim": "#adc7f7",
+                    "outline-variant": "#c4c6cf",
+                    "tertiary-fixed": "#d4e4fc",
+                    "inverse-primary": "#adc7f7",
+                    "on-background": "#181c1e",
+                    "tertiary": "#122234",
+                    "primary": "#002045",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary-fixed-variant": "#39485c",
+                    "surface-bright": "#f7fafc",
+                    "surface-dim": "#d7dadc",
+                    "outline": "#74777f",
+                    "surface-container": "#ebeef0",
+                    "on-tertiary-fixed": "#0d1c2e",
+                    "surface-container-high": "#e5e9eb",
+                    "on-secondary-fixed-variant": "#673d00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "margin-page": "40px",
+                    "stack-sm": "8px",
+                    "unit": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Pulse Animation for Active Status */
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 32, 69, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 32, 69, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 32, 69, 0); }
+        }
+        .status-pulse { animation: pulse-dot 2s infinite; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex light">
+<!-- Shared Component: SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-outline-variant bg-surface flex flex-col p-stack-md z-40">
+<div class="mb-stack-lg flex items-center px-3">
+<span class="font-headline-md text-headline-md font-bold text-primary">Workshop Pro</span>
+</div>
+<nav class="flex-1 flex flex-col gap-unit">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">person_book</span>
+<span class="font-label-md text-label-md">Pelanggan</span>
+</a>
+<!-- Active Tab: Servis -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-fixed-variant bg-primary-fixed rounded-lg active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-md text-label-md">Servis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventaris</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Keuangan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Laporan</span>
+</a>
+</nav>
+<!-- Bottom profile area (Subtext/Terminal intent) -->
+<div class="mt-auto border-t border-outline-variant pt-stack-md flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D rendering of an abstract geometric user avatar symbol. Rendered in a high-key light mode environment with smooth diffuse white lighting. The shape is crisp and professional, utilizing deep blue accents against a neutral gray and white background. Modern industrial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt7Domb65gWT2cAGHnTNH-hopjBL0k-9dIUQziiEs6XsoNFdtgK9eMoFkrNkSMshsCaKSKqI9daxpjtO7YNgeMEbmdrKvtmu3VsxaOQBu7itfO_ONfqI28H-3-r748S__rH406EjYINRp4jLckBay0zfxMWFye28oPcrGZlI27taR0wcHk_herurKcbFMhqLOBCsHn_2WvXVttA11uvNZ80lCzytgTe1eziRjGjxT967LarbQVZubMlA"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Admin Terminal</span>
+</div>
+</div>
+</aside>
+<!-- Shared Component: TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-gutter z-30">
+<div class="flex-1"></div> <!-- Spacer since search_bar is on_left but no explicit instructions for search field in JSON, keeping it minimalist -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary outline-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary outline-none">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a confident senior chief mechanic looking directly at the camera. He is wearing a dark blue workshop uniform. The lighting is bright, flat, and modern, shot against a crisp, pure white background to fit a minimalist enterprise software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ73uAang17fOml8-CZztLWIhgHO18MJfoDGQKPiy0QQUgTgFhI4kFsOAMSFPsr6aAGSCrCNgYPJ5P1wFUfU9fjwIcDBwmtpWqMXwJ3g9XvxpyLVZpWqylo-mibNRH35TJKt2v6mMw7-xBru9_rEpyNim2LYRsouzRRbCnYyk317_WFxFOMQOtViXO9bAwOiKOlOfJyauWviP3dYa3T4fZW46maYMH0S1axgX-O-QAXaKdQuoQmU7NPA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-margin-page w-full max-w-container-max mx-auto bg-background">
+<header class="mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-background">Pelacakan Servis &amp; Penjadwalan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Monitor kendaraan dalam bengkel dan kelola jadwal perawatan berkala.</p>
+</header>
+<!-- Fixed 12-column Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Left Area: Active Work Orders (8 columns) -->
+<div class="md:col-span-8 flex flex-col gap-stack-md">
+<!-- Status Filter Bar -->
+<div class="flex items-center gap-4 border-b border-outline-variant pb-2 mb-2">
+<button class="font-label-md text-label-md text-primary border-b-2 border-primary pb-2 px-1 -mb-[10px]">Semua Status</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-2 px-1">Antrean</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-2 px-1">Proses</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-2 px-1">Selesai</button>
+</div>
+<!-- Work Order Card: In Progress -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col gap-4 hover:bg-surface-bright transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-primary">#WO-9281</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Honda CR-V 1.5 Turbo</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">B 1234 XYZ</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-full border border-outline-variant">
+<div class="w-2.5 h-2.5 rounded-full bg-primary status-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Proses</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 py-3 border-y border-outline-variant">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Riwayat Singkat</span>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2">Ganti oli mesin, filter oli, pengecekan rem depan/belakang, rotasi ban. Tidak ada keluhan berat.</p>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Mekanik Bertugas</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clear, professional headshot of a male mechanic in his 30s wearing a neat dark blue uniform shirt. The image is brightly lit with flat lighting against a pure white background, fitting perfectly into a clean, modern-industrial software UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOMZajM-F2eSZwcsNiSQDhQ2cOy50_9i3-9NjXdNxcgaEZvbBxk5CL4vlFYkw0BbkK_CKVFfGeKnpWPT7k8Rmt5yZe-p1z8_lcLq6RNxJi9M7M7ni0aJQ0YzAA_aZSshx1QC_InXWIojEmw190VgernurrV_kz6xCgSrhYlnn33YiTe06wlXt-0wz42fupbq60BZ5sdIOStOU5Oxw8uPcTQp4s9saXveig8PRxF5cllqeIOQ7lNTf7Vw"/>
+</div>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Budi Santoso</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Selesai: 14:30 WIB (Tersisa 1 Jam)</span>
+<button class="px-4 py-2 bg-background border-2 border-outline hover:border-primary text-primary font-label-md text-label-md rounded transition-colors focus:ring-2 focus:ring-primary outline-none">
+                            Update Status
+                        </button>
+</div>
+</article>
+<!-- Work Order Card: Waiting for Parts -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col gap-4 hover:bg-surface-bright transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">#WO-9279</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Toyota Fortuner VRZ</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">D 8888 ABC</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-secondary-container rounded-full border border-secondary-fixed-dim">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Menunggu Suku Cadang</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 py-3 border-y border-outline-variant">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Riwayat Singkat</span>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2">Penggantian kampas rem depan. Menunggu kiriman part OEM dari gudang pusat.</p>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Mekanik Bertugas</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant bg-surface-variant">
+<span class="material-symbols-outlined text-[16px] m-auto mt-1 flex justify-center text-on-surface-variant">person</span>
+</div>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Ahmad R.</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tertunda sejak 09:00 WIB</span>
+</div>
+</article>
+<!-- Work Order Card: Queue -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col gap-4 hover:bg-surface-bright transition-colors opacity-80">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">#WO-9285</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mitsubishi Xpander</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">L 321 MNO</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-full border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Antrean</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4 mt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Masuk Bay: 15:00 WIB</span>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container hover:text-on-primary-container transition-colors focus:ring-2 focus:ring-primary outline-none">
+                            Mulai Servis
+                        </button>
+</div>
+</article>
+</div>
+<!-- Right Area: Notifications & Reminders (4 columns) -->
+<aside class="md:col-span-4 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<div class="flex items-center gap-3 mb-4 pb-2 border-b border-outline-variant">
+<span class="material-symbols-outlined text-primary">event_upcoming</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pengingat Servis Berkala</h3>
+</div>
+<ul class="flex flex-col gap-4">
+<!-- Reminder Item -->
+<li class="flex gap-3">
+<div class="w-10 h-10 rounded bg-primary-fixed flex items-center justify-center shrink-0 border border-primary-fixed-dim">
+<span class="material-symbols-outlined text-primary">oil_barrel</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface uppercase">B 4567 TY</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-2 py-0.5 rounded">Besok</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ganti Oli &amp; Filter</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Susi Haryanti (Pelanggan VIP)</span>
+<button class="mt-2 text-left font-label-sm text-label-sm text-primary hover:underline w-fit">Kirim Pesan WhatsApp</button>
+</div>
+</li>
+<!-- Reminder Item -->
+<li class="flex gap-3 pt-3 border-t border-outline-variant">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">tune</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface uppercase">D 1122 QQ</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 Hari Lagi</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tune-up Rutin 40.000 KM</span>
+<button class="mt-2 text-left font-label-sm text-label-sm text-primary hover:underline w-fit">Jadwalkan</button>
+</div>
+</li>
+<!-- Reminder Item -->
+<li class="flex gap-3 pt-3 border-t border-outline-variant">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">tire_repair</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface uppercase">F 9900 AZ</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Minggu Depan</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rotasi &amp; Balancing Ban</span>
+</div>
+</li>
+</ul>
+<button class="w-full mt-4 py-2 border-2 border-outline-variant text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container transition-colors">
+                        Lihat Semua Jadwal
+                    </button>
+</div>
+<!-- Quick Stats Mini Card -->
+<div class="bg-primary text-on-primary rounded-lg p-stack-md flex flex-col justify-between h-32 relative overflow-hidden">
+<span class="font-label-md text-label-md opacity-80 z-10">Total Kapasitas Bengkel</span>
+<div class="flex items-end gap-2 z-10">
+<span class="font-display-lg text-display-lg leading-none">8</span>
+<span class="font-label-sm text-label-sm opacity-80 pb-2">/ 12 Bay Terisi</span>
+</div>
+<!-- Decorative abstract graphic -->
+<span class="material-symbols-outlined absolute -bottom-6 -right-4 text-[120px] opacity-10">garage</span>
+</div>
+</aside>
+</div>
+</main>
+</body></html>
